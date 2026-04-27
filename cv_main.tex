@@ -1,61 +1,12 @@
-% =================================================================
-% ARCHIVO MAESTRO: cv_main.tex (PLANTILLA GENÉRICA)
-% Instrucciones: Reemplaza todo lo que está entre [CORCHETES]
-% =================================================================
-
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage[margin=0.75in]{geometry}
-\usepackage{enumitem}
-\usepackage{hyperref}
-\usepackage{titlesec}
-
-% Comando para la traducción bilingüe
-\newcommand{\lang}[2]{\ifbool{en}{#1}{#2}}
-
-% Estilo de las secciones
-\titleformat{\section}{\large\bfseries\uppercase}{}{0em}{}[\titlerule]
-\titlespacing{\section}{0pt}{10pt}{5pt}
+% ... (Preámbulo y comandos \lang)
 
 \begin{document}
 
-\begin{center}
-    {\LARGE \textbf{[TU NOMBRE COMPLETO]}} \\
-    \vspace{2pt}
-    \lang{[Ciudad, País]}{[Ciudad, País]} $|$ [Teléfono con clave lada] $|$ \href{mailto:[tu-correo@email.com]}{[tu-correo@email.com]} \\
-    \href{https://linkedin.com/in/[tu-usuario]}{linkedin.com/in/[tu-usuario]} $|$ \href{https://github.com/[tu-usuario]}{github.com/[tu-usuario]}
-\end{center}
-
-\section{\lang{Professional Summary}{Resumen Profesional}}
-\lang{Write here a brief professional summary in English. Focus on your main skills, years of experience, and your professional goals.}{Escribe aquí un breve resumen profesional en español. Enfócate en tus habilidades principales, años de experiencia y tus objetivos profesionales.}
-
-\section{\lang{Technical Skills}{Habilidades Técnicas}}
-\begin{itemize}[leftmargin=0.15in, label={}]
-    \item \textbf{\lang{Programming \& Tools}{Programación y Herramientas}:} [Herramienta 1], [Herramienta 2], [Herramienta 3].
-    \item \textbf{[Categoría 2]:} \lang{[Skill in English]}{[Habilidad en Español]}, [Habilidad 2], [Habilidad 3].
-    \item \textbf{\lang{Languages}{Idiomas}:} \lang{[Language 1] (Level), [Language 2] (Level)}{[Idioma 1] (Nivel), [Idioma 2] (Nivel)}.
-\end{itemize}
-
-\section{\lang{Professional Experience}{Experiencia Profesional}}
-\textbf{[Nombre de la Empresa o Institución]} $|$ \textit{[Tu Puesto]} \hfill \lang{[Start Date] -- [End Date]}{[Fecha Inicio] -- [Fecha Fin]}
-\begin{itemize}[noitemsep, topsep=0pt]
-    \item \lang{Description of a key achievement or responsibility in English.}{Descripción de un logro clave o responsabilidad en español.}
-    \item \lang{Use action verbs to describe what you did and the results you obtained.}{Usa verbos de acción para describir qué hiciste y los resultados que obtuviste.}
-\end{itemize}
-
-\section{\lang{Projects}{Proyectos}}
-\textbf{[Nombre del Proyecto]} $|$ \textit{[Tecnologías Usadas]}
-\begin{itemize}[noitemsep, topsep=0pt]
-    \item \lang{Detailed description of the project, the problem solved, and the final impact.}{Descripción detallada del proyecto, el problema resuelto y el impacto final.}
-    \item \lang{Highlight specific tools or methodologies used.}{Resalta herramientas o metodologías específicas utilizadas.}
-\end{itemize}
-
-\section{\lang{Education}{Educación}}
-\textbf{[Nombre de la Universidad]} \hfill \lang{[Expected Graduation Date]}{[Fecha de Graduación]} \\
-\lang{[Degree Name]}{[Nombre de la Licenciatura/Ingeniería]} \hfill [GPA/Promedio si aplica]
-
-\vspace{5pt}
-\textbf{[Otra Institución]} \hfill [Año] \\
-\lang{[Certificate or Diploma Name]}{[Nombre del Certificado o Diplomado]}
+\input{sections/header.tex}
+\input{sections/summary.tex}
+\input{sections/skills.tex}
+\input{sections/experience.tex}
+\input{sections/projects.tex}
+\input{sections/education.tex}
 
 \end{document}
