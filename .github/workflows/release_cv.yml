@@ -1,0 +1,42 @@
+name: Publicar Versión del CV
+
+on:
+  push:
+    tags:
+      - "v*" # Se activa cuando subes un tag que empieza con 'v', ej: v1.0
+
+jobs:
+  build_and_release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # Necesario para crear la Release y subir archivos
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Compilar LaTeX (Español e Inglés)
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: |
+            cv_es.tex
+            cv_en.tex
+          # Esto asegura que se use la versión más completa de TeX Live
+          compiler: latexmk
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode
+
+      - name: Crear Release en GitHub
+        uses: softprops/action-gh-release@v1
+        with:
+          files: |
+            cv_es.pdf
+            cv_en.pdf
+          name: Curriculum Vitae ${{ github.ref_name }}
+          body: |
+            Actualización automática del CV.
+            - Versión: ${{ github.ref_name }}
+            - Fecha: ${{ github.event.head_commit.timestamp }}
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
