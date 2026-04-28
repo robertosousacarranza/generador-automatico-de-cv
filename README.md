@@ -10,14 +10,17 @@ Esta plantilla utiliza **LaTeX** y **GitHub Actions** para que no tengas que ins
 Haz clic en el botón verde **"Use this template"** (arriba a la derecha) para crear una copia de este repositorio en tu cuenta de GitHub.
 
 **2. Edita tu información**
-Abre el archivo `cv_main.tex`. Aquí es donde escribirás todo tu currículum.
+Dentro de la carpeta 'sections/' haz click en el archivo que quieras modificar (por ejemplo, 'projects.tex'). Aquí es donde escribirás todo tu currículum.
 Para que el sistema funcione en ambos idiomas, usa el siguiente comando mágico en cada frase o sección que necesite traducción:
 
 `\lang{Texto en Inglés}{Texto en Español}`
 
 _Ejemplo:_ `\section{\lang{Professional Summary}{Resumen Profesional}}`
 
-**3. Genera tus PDFs (La Magia)**
+**3. Oculta o mueve secciones (Opcional)**
+Si quieres cambiar el orden de tu CV (por ejemplo, poner la Educación arriba de la Experiencia) o quieres ocultar alguna sección, simplemente abre el archivo `cv_main.tex` y cambia de orden o borra la línea que dice `\input{sections/...}` correspondiente.
+
+**4. Genera tus PDFs (La Magia)**
 Cuando tu CV esté listo, sigue estos pasos para generar los PDFs:
 
 1. Ve a la sección **"Releases"** (en la columna derecha de tu repositorio).
