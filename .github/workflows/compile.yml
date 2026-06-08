@@ -1,21 +1,27 @@
-name: Compilar CV
+name: 🚀 Compilar CV Automáticamente
 on: [push]
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout código
+      - name: 📥 Descargar código
         uses: actions/checkout@v3
 
-      - name: Compilar LaTeX
+      - name: 📄 Compilar LaTeX (Español)
         uses: xu-cheng/latex-action@v2
         with:
-          root_file: |
-            cv_es.tex
-            cv_en.tex
+          root_file: cv_es.tex
 
-      - name: Subir PDF como Artefacto
-        uses: actions/upload-artifact@v4
+      - name: 📄 Compilar LaTeX (English)
+        uses: xu-cheng/latex-action@v2
         with:
-          name: CVs-Finales
-          path: "*.pdf"
+          root_file: cv_en.tex
+
+      - name: 📤 Subir PDFs como artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: CV-PDFs
+          path: |
+            cv_es.pdf
+            cv_en.pdf

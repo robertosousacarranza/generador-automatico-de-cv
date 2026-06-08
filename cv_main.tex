@@ -1,12 +1,146 @@
-% ... (Preámbulo y comandos \lang)
+% =============================================================================
+%  📄 Generador Automático de CV Bilingüe v2.0
+%  Diseño: Moderno, 1 página, Palatino (URWPalladioL)
+%  Compilar: pdflatex cv_main.tex  (x2 para referencias)
+%
+%  CÓMO USAR:
+%  1. Edita los archivos en sections/ con tu información
+%  2. Usa \lang{Texto EN}{Texto ES} para textos bilingües
+%  3. Push a GitHub → GitHub Actions genera los PDFs automáticamente
+% =============================================================================
+\documentclass[10pt,letterpaper]{article}
+
+% ─── PAQUETES ────────────────────────────────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.6in,top=0.5in,bottom=0.5in]{geometry}
+\usepackage{mathpazo}                  % Palatino - fuente profesional
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{etoolbox}
+\usepackage{tabularx}
+\usepackage{multicol}
+
+% ─── COLORES (personalizables) ───────────────────────────────────────────────
+\definecolor{headerbg}{HTML}{1B2A4A}   % Azul noche (cambia este código)
+\definecolor{accent}{HTML}{E67E22}     % Naranja vibrante (personalizable)
+\definecolor{accentlt}{HTML}{F5CBA7}   % Versión clara del acento
+\definecolor{textlight}{HTML}{FFFFFF}  % Blanco
+\definecolor{grey}{HTML}{7F8C8D}       % Gris texto secundario
+
+% ─── COMANDO BILINGÜE ────────────────────────────────────────────────────────
+% Para cada frase, escribe: \lang{English}{Español}
+% El sistema selecciona automáticamente según el valor de \en{}.
+\newcommand{\lang}[2]{\ifbool{en}{#1}{#2}}
+\providebool{en}
+\boolfalse{en}   % false = Español, true = English
+
+% ─── FORMATO DE SECCIONES ────────────────────────────────────────────────────
+\titleformat{\section}
+  {\normalfont\small\bfseries\color{headerbg}\uppercase}
+  {}{0em}{}[\vspace{-3pt}{\color{accent}\rule{\linewidth}{0.7pt}}]
+\titlespacing{\section}{0pt}{10pt}{3pt}
+
+% ─── HIPERVÍNCULOS ───────────────────────────────────────────────────────────
+\hypersetup{colorlinks=true,linkcolor=headerbg,urlcolor=accent}
+
+% ─── ESPACIADO ───────────────────────────────────────────────────────────────
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+\pagestyle{empty}
 
 \begin{document}
 
-\input{sections/header.tex}
-\input{sections/summary.tex}
-\input{sections/skills.tex}
-\input{sections/experience.tex}
-\input{sections/projects.tex}
-\input{sections/education.tex}
+% ═════════════════════════════════════════════════════════════════════════════
+%  HEADER — CUSTOMIZA ESTOS DATOS
+% ═════════════════════════════════════════════════════════════════════════════
+\vspace*{-0.5in}\hspace*{-0.6in}%
+\colorbox{headerbg}{%
+\begin{minipage}{\paperwidth}
+    \vspace{16pt}
+    \begin{center}
+        % ─── TU NOMBRE ───
+        {\Huge\textbf{\color{textlight}\lang{Full Name}{Nombre Completo}}}\\[3pt]
+        % ─── TU TÍTULO PROFESIONAL ───
+        {\small\color{accentlt}\lang{Professional Title}{Título Profesional}}\\[6pt]
+        % ─── DATOS DE CONTACTO ───
+        {\footnotesize\color{accentlt!70}
+        \href{mailto:email@ejemplo.com}{\color{accentlt!70}email@ejemplo.com}
+        \,$\cdot$\, +52 555 123 4567
+        \,$\cdot$\, \lang{City, Country}{Ciudad, País}
+        \,$\cdot$\, 
+        \href{https://linkedin.com/in/tu-usuario}{\color{accentlt!70}linkedin.com/in/tu-usuario}
+        \,$\cdot$\, 
+        \href{https://github.com/tu-usuario}{\color{accentlt!70}github.com/tu-usuario}
+        }
+    \end{center}
+    \vspace{12pt}
+\end{minipage}}\\[10pt]
+
+% ═════════════════════════════════════════════════════════════════════════════
+%  PERFIL PROFESIONAL
+% ═════════════════════════════════════════════════════════════════════════════
+\section{\lang{Profile}{Perfil}}
+\lang{Write your professional summary in English. 2-3 sentences maximum. Focus on your main skills, years of experience, and career goals.}{Escribe tu resumen profesional en español. Máximo 2-3 oraciones. Enfócate en tus habilidades principales, años de experiencia y objetivos.}
+
+% ═════════════════════════════════════════════════════════════════════════════
+%  HABILIDADES TÉCNICAS
+% ═════════════════════════════════════════════════════════════════════════════
+\section{\lang{Technical Skills}{Habilidades Técnicas}}
+\begin{multicols}{3}
+\begin{itemize}[leftmargin=*,noitemsep,topsep=0pt,label={\color{accent}\small\textbullet}]
+    \item \textbf{\lang{Category 1}{Categoría 1}}: Skill 1, Skill 2, Skill 3
+    \item \textbf{\lang{Category 2}{Categoría 2}}: Tool 1, Tool 2
+\end{itemize}
+\columnbreak
+\begin{itemize}[leftmargin=*,noitemsep,topsep=0pt,label={\color{accent}\small\textbullet}]
+    \item \textbf{\lang{Language 1}{Idioma 1}}: \lang{Level}{Nivel}
+    \item \textbf{\lang{Language 2}{Idioma 2}}: \lang{Level}{Nivel}
+\end{itemize}
+\end{multicols}
+
+% ═════════════════════════════════════════════════════════════════════════════
+%  EXPERIENCIA PROFESIONAL
+% ═════════════════════════════════════════════════════════════════════════════
+\section{\lang{Experience}{Experiencia}}
+
+\textbf{\lang{Job Title 1}{Puesto 1}} \hfill \textit{\lang{Start -- End}{Inicio -- Fin}}
+\begin{itemize}[noitemsep,topsep=0pt,leftmargin=10pt]
+\item \lang{Describe your key achievement or responsibility in English. Use action verbs and include results when possible.}{Describe tu logro o responsabilidad clave en español. Usa verbos de acción e incluye resultados cuando sea posible.}
+\item \lang{Second achievement with measurable impact.}{Segundo logro con impacto medible.}
+\end{itemize}
+
+\textbf{\lang{Job Title 2}{Puesto 2}} \hfill \textit{\lang{Start -- End}{Inicio -- Fin}}
+\begin{itemize}[noitemsep,topsep=0pt,leftmargin=10pt]
+\item \lang{Key responsibility with quantitative results.}{Responsabilidad clave con resultados cuantitativos.}
+\end{itemize}
+
+% ═════════════════════════════════════════════════════════════════════════════
+%  EDUCACIÓN
+% ═════════════════════════════════════════════════════════════════════════════
+\section{\lang{Education}{Formación}}
+
+\begin{tabularx}{\linewidth}{p{0.75\linewidth}p{0.25\linewidth}}
+    \textbf{\lang{Degree}{Título}} — \lang{Specialization}{Especialización} & \hfill \textit{University, 2026} \\
+    \footnotesize\textit{\lang{Thesis or relevant detail}{Tesis o detalle relevante}} & \\
+    \textbf{\lang{Certification}{Certificación}} & \hfill \textit{Institution, 2025} \\
+\end{tabularx}
+
+% ═════════════════════════════════════════════════════════════════════════════
+%  PROYECTOS (Opcional - borra si no aplica)
+% ═════════════════════════════════════════════════════════════════════════════
+\section{\lang{Projects}{Proyectos}}
+
+{\bf \lang{Project Name}{Nombre del Proyecto}} — \textit{Tech1, Tech2, Tech3}
+\begin{itemize}[noitemsep,topsep=0pt,leftmargin=10pt]
+\item \lang{Brief description of the project, problem solved, and results.}{Descripción breve del proyecto, problema resuelto y resultados.}
+\end{itemize}
+
+\vfill
+\begin{center}
+    {\color{grey}\small\lang{Available for hire $\cdot$ Open to remote work}{Disponible para contratación $\cdot$ Abierto a trabajo remoto}}
+\end{center}
 
 \end{document}
